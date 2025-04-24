@@ -1,0 +1,7 @@
+# Python virtual environments
+server/env/
+server/venv/
+
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
