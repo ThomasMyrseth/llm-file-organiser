@@ -7,7 +7,7 @@ export const fileUpload = async (files: File[], description :string) => {
     });
     formData.append("description", description);
     
-    const response = await fetch("/api/upload-files", {
+    const response = await fetch("http://localhost:8080/api/upload-files", {
         method: "POST",
         body: formData
     });

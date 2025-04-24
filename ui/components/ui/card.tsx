@@ -1,9 +1,14 @@
 "use client"
+import React from 'react';
+import ReactMarkdown from 'react-markdown';
+
 export const Card = ({ response }: {response :string}) => {
-    return (
-      <div className="border rounded-md p-4 bg-gray-100">
-        <h3 className="text-lg font-semibold mb-2">Response</h3>
-        <p className="text-sm text-gray-700">{response || "No response yet."}</p>
+    return (<div className="w-full flex flex-col items-center justify-center space-y-4 bg-neutral-200 rounded-2xl p-4 shadow-md mb-10">
+      <h3 className="text-lg font-semibold mb-2">Response</h3>
+      <div className="border-stone-800 rounded-md p-4 mb-10 w-full">
+        <ReactMarkdown>
+          {response}
+        </ReactMarkdown>
       </div>
-    );
+    </div>);
   };

@@ -29,7 +29,7 @@ export default function Homepage() {
     // Call the fileUpload function with the selected files and description
     fileUpload(files, description)
       .then((res) => {
-        const description = res.description;
+        const description = res.results;
         setResponse(description)
       })
       .catch((error) => {
@@ -42,12 +42,14 @@ export default function Homepage() {
     setDescription("");
   }
 
-  return(<>
+  return(<div className='w-full flex flex-col items-center justify-center'>
     <TextHoverEffect text="How much have i eaten?"/>
-    <FileUpload onChange={(files) => {setFiles(files)}}/>
-    <Textarea placeholder="Description" onChange={(e) => {setDescription(e.target.value)}}/>
-    <Button onClick={() => {handleFileUpload()}}>Submit</Button>
-    <br/>
-    <Card response={response}/>
-  </>)
+    <div className='w-2/3 flex flex-col items-center justify-center space-y-4 '>
+      <FileUpload onChange={(files) => {setFiles(files)}}/>
+      <Textarea placeholder="This is a salmon filet bought from Rema 1000, Norway" onChange={(e) => {setDescription(e.target.value)}} className=''/>
+      <Button onClick={() => {handleFileUpload()}}>Submit</Button>
+      <br/>
+      <Card response={response}/>
+    </div>
+  </div>)
 }

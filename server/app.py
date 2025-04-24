@@ -7,26 +7,16 @@ app = Flask(__name__)
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 SYSTEM_PROMPT = """
     You are a calorie estimation assistant. You will be provided with an image and a description.
-    You have one task, which is to estimate the number of calories in the image.
-    Use the description provided to you to help you with this task.
+    Your task is to estimate the number of calories in the image, using the provided description to guide you.
+
+     Respond ONLY in valid Markdown, using:
+    1. A markdown table for any tabular data.
+    2. Bullet lists for component breakdowns.
+    3. Bold or italics for emphasis.
+    4. NO manual spaces or “column hacks.”
+
+    Avoid spacing or layout tricks that simulate columns. Make sure the Markdown renders cleanly in a Markdown parser.
 """
-
-
-def upload_file_to_groq(api_key, file_path):
-
-    url = "https://api.groq.com/openai/v1/files"
-    headers = {
-        "Authorization": f"Bearer {api_key}"
-    }
-    files = {
-        "file": (os.path.basename(file_path), open(file_path, "rb"))
-    }
-    data = {
-        "purpose": "batch"
-    }
-    response = requests.post(url, headers=headers, files=files, data=data)
-    return response.json()
-
 
 # Helper functions for vision API
 def encode_image_to_base64(image_path):
@@ -70,7 +60,7 @@ def upload_files_route():
     uploaded_files = request.files.getlist("files")
     description = request.form.get("description")
 
-    if not uploaded_files or description:
+    if not uploaded_files or not description:
         return jsonify({"error": "Missing fields"}), 400
     
     upload_dir = "uploads"
@@ -81,13 +71,12 @@ def upload_files_route():
     for file in uploaded_files:
         filepath = os.path.join(upload_dir, file.filename)
         file.save(filepath)
-        # Batch upload
-        groq_batch = upload_file_to_groq(api_key, filepath)
+
         # Vision query
         image_data = encode_image_to_base64(filepath)
         answer_text = query_groq_vision(api_key, image_data, description)
         print(f"Vision answer for {file.filename}:", answer_text)
-        
+
 
     return jsonify({
         "results": answer_text
