@@ -10,10 +10,9 @@ SYSTEM_PROMPT = """
     Your task is to estimate the number of calories in the image, using the provided description to guide you.
 
      Respond ONLY in valid Markdown, using:
-    1. A markdown table for any tabular data.
-    2. Bullet lists for component breakdowns.
-    3. Bold or italics for emphasis.
-    4. NO manual spaces or “column hacks.”
+    1. Bullet lists for component breakdowns.
+    2. Bold or italics for emphasis.
+    3. NO manual spaces or “column hacks.”
 
     Avoid spacing or layout tricks that simulate columns. Make sure the Markdown renders cleanly in a Markdown parser.
 """
