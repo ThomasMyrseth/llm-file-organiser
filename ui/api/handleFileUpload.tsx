@@ -1,7 +1,8 @@
 "use server"
 
 export const fileUpload = async (files: File[], description :string) => {
-    const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8080";
+    const SERVER_URL = process.env.SERVER_URL || "http://localhost:8080";
+    console.log("SERVER_URL", SERVER_URL);
 
     const formData = new FormData();
     files.forEach((file) => {
