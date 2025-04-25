@@ -83,4 +83,4 @@ def upload_files_route():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=8080)
+    app.run(debug=False, port=8080)
